@@ -169,7 +169,7 @@ select { appearance: none; max-width: 100%; min-height: 2.4rem; min-width: 0; co
   .hero-photo { min-height: clamp(12rem, 45vw, 15rem); }
   .hero-content { padding: 1.35rem 1rem 1.45rem; }
   .hero-kicker { margin-bottom: .75rem; }
-  .hero h1 { font-size: clamp(3.1rem, 10.5vw, 4rem); }
+  .hero h1 { font-size: clamp(2.35rem, 10vw, 4rem); }
   .catalog-heading { align-items: start; flex-direction: column; gap: .75rem; padding-bottom: .7rem; }
   .search-box { flex-basis: auto; }
   .results-bar { min-height: 3.22rem; }
