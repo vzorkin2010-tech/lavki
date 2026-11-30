@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Лавки — каталог посуды, текстиля и вещей для дома от небольших мастерских.">
+  <meta name="theme-color" content="#f8f6ee">
+  <title>Лавки — вещи от небольших мастерских</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#catalog">К каталогу</a>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Лавки</a>
+      <nav class="main-nav" aria-label="Разделы сайта">
+        <a href="#catalog" data-show-catalog>Каталог</a>
+        <a href="#makers">Мастерские</a>
+      </nav>
+      <button class="favorites-tab" id="favorites-tab" type="button" aria-pressed="false"><span class="heart" aria-hidden="true">♡</span> Избранное <span id="favorite-count" class="favorite-count">0</span></button>
+    </div>
+  </header>
+
+  <main>
+    <section class="wrap hero" aria-labelledby="hero-title">
+      <div class="hero-content">
+        <p class="hero-kicker">Ярмарка небольших мастерских</p>
+        <h1 id="hero-title">Вещи<br>с характером<span>.</span></h1>
+        <p class="hero-description">Посуда, текстиль и другие вещи для дома от тех, кто делает их сам.</p>
+        <a class="button button-primary" href="#catalog" data-show-catalog>Смотреть каталог</a>
+      </div>
+      <div class="hero-photo"><img src="assets/makers-still-life.jpg" alt="Керамические кувшины и чашки ручной работы на полосатом льне" width="508" height="338" fetchpriority="high"></div>
+    </section>
+
+    <section class="wrap catalog" id="catalog" aria-labelledby="catalog-title">
+      <div class="catalog-heading">
+        <div>
+          <h2 id="catalog-title" tabindex="-1">Каталог</h2>
+          <p id="catalog-description">От утренней чашки до сумки на каждый день.</p>
+        </div>
+        <label class="search-box"><span class="sr-only">Поиск по каталогу</span><span class="search-icon" aria-hidden="true"></span><input id="search" type="search" autocomplete="off" placeholder="Поиск по каталогу" maxlength="100"></label>
+      </div>
+      <div class="catalog-layout">
+        <aside class="catalog-sidebar" aria-label="Фильтры каталога">
+          <h3>Категории</h3>
+          <div class="categories" id="categories" aria-label="Категории товаров"></div>
+          <div class="maker-filter">
+            <label for="maker-filter">Мастерская</label>
+            <select id="maker-filter"><option value="all">Все мастерские</option></select>
+          </div>
+          <button class="reset" id="clear-filters" type="button" hidden>Сбросить фильтры</button>
+        </aside>
+        <div class="catalog-results">
+          <div class="results-bar">
+            <p id="result-count" aria-live="polite"></p>
+            <label class="sort"><span class="sr-only">Сортировка товаров</span><select id="sort"><option value="featured">В порядке подборки</option><option value="price-up">Сначала дешевле</option><option value="price-down">Сначала дороже</option></select></label>
+          </div>
+          <div class="product-grid" id="products"></div>
+          <div class="empty" id="empty" hidden>
+            <h3 id="empty-title"></h3>
+            <p id="empty-description"></p>
+            <button class="button button-outline" id="empty-action" type="button"></button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="makers-section" id="makers" aria-labelledby="makers-title">
+      <div class="wrap makers-inner">
+        <div class="makers-intro"><h2 id="makers-title">Мастерские</h2><p>Посмотрите, кто сделал вещи из каталога.</p></div>
+        <div class="maker-grid" id="maker-cards"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <a class="brand" href="index.html"><span class="brand-mark" aria-hidden="true"></span>Лавки</a>
+      <p>В каталоге представлены вымышленные товары и мастерские.</p>
+      <a href="#catalog" data-show-catalog>К каталогу</a>
+    </div>
+  </footer>
+
+  <template id="product-template">
+    <article class="product-card">
+      <div class="product-media">
+        <a class="product-photo"><img width="508" height="337" loading="lazy" alt=""></a>
+        <button class="card-favorite" type="button"><span class="heart" aria-hidden="true">♡</span></button>
+      </div>
+      <p class="product-maker"></p>
+      <h3><a class="product-name"></a></h3>
+      <p class="product-price"></p>
+    </article>
+  </template>
+
+  <dialog id="product-dialog" class="product-dialog" aria-labelledby="product-dialog-title">
+    <div class="dialog-inner">
+      <button class="dialog-close" id="dialog-close" type="button" aria-label="Закрыть карточку товара" autofocus>×</button>
+      <div class="dialog-image"><img id="dialog-photo" width="508" height="337" alt=""></div>
+      <div class="dialog-content">
+        <p class="product-maker" id="dialog-maker"></p>
+        <h2 id="product-dialog-title"></h2>
+        <p class="dialog-price" id="dialog-price"></p>
+        <p class="dialog-description" id="dialog-description"></p>
+        <dl class="product-details"><div><dt>Материал</dt><dd id="dialog-material"></dd></div><div><dt>Размер</dt><dd id="dialog-size"></dd></div></dl>
+        <button class="button button-primary dialog-favorite" id="dialog-favorite" type="button"><span class="heart" aria-hidden="true"></span><span class="dialog-favorite-label"></span></button>
+      </div>
+    </div>
+  </dialog>
+  <div class="sr-only" id="action-status" role="status" aria-live="polite"></div>
+  <noscript><p class="wrap">Включите JavaScript для просмотра каталога и сохранения избранного.</p></noscript>
+</body>
+</html>
